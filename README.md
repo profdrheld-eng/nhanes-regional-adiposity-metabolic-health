@@ -2,7 +2,7 @@
 
 Analysis code for **Leg-to-trunk fat distribution and metabolic dysfunction beyond total adiposity in US adults: a repeated cross-sectional NHANES 2011–2018 study**.
 
-Authors: Steffen Held, Florian Micke, Manuel Matzka and Eduard Isenmann.
+Manuscript authors: Eduard Isenmann, Manuel Matzka, Florian Micke and Steffen Held. Software contributor metadata are recorded separately in `CITATION.cff`.
 
 The primary population includes 3,971 adults (1,643 cases). The exploratory prediction benchmark uses 3,220 development observations and 751 temporal-test observations. Cross-sectional associations do not establish causality or clinical utility. Sex heterogeneity depends on the exposure model. Added discrimination reflects both total and regional DXA variables.
 
@@ -24,7 +24,7 @@ Rscript --vanilla tests/test_data_rules.R
 /your/local/adiposity-env/bin/python -B run_reproduction.py --work-dir /your/new/adiposity-work
 ```
 
-The work directory must not exist and must be outside this repository. The runner checks dependency versions, creates an isolated copy without the reference results, downloads the public CDC inputs, verifies all 69 source checksums, runs all analysis and reporting stages, and compares 37 aggregate result/table files against the release. Only the explicitly documented historical aggregate is copied. It writes `pipeline_complete.json` only after every step succeeds. A failed run leaves its log and partial outputs for inspection; use a new directory for another attempt.
+The work directory must not exist and must be outside this repository. The runner checks dependency versions, creates an isolated copy without the reference results, downloads the public CDC inputs, verifies all 69 source checksums, runs all analysis and reporting stages, and compares 39 aggregate result/table files against the release. Only the explicitly documented historical aggregate is copied. It writes `pipeline_complete.json` only after every step succeeds. A failed run leaves its log and partial outputs for inspection; use a new directory for another attempt.
 
 To use existing public files, add `--data-dir /your/local/nhanes-xpt`; they are copied and verified before analysis. No existing input file is changed. Do not upload the work directory: it contains individual records, predictions and fitted objects. The low-level `03_analysis/run_analysis.sh` is for the isolated work copy; use the top-level runner for normal reproduction. Runtime depends on the machine.
 
@@ -41,7 +41,11 @@ Raw records, derived participant-level data, individual predictions, fitted bina
 
 ## Versions and citation
 
-The numerical analysis release remains `v1.0.0`. Subsequent commits synchronize publication statements with the current manuscript without changing analysis code or reference estimates. Cite the repository URL, the release tag and its full commit SHA for the analysis; cite the exact later commit separately when referring to updated publication statements. `CITATION.cff` supplies authorship metadata. This repository uses GitHub releases without Zenodo or a DOI. GitHub hosting and a release tag are not a guarantee of permanent archival preservation.
+The original analysis release remains `v1.0.0`. The 12 October revision on `main` adds post hoc medication checks, absolute-scale sensitivity analysis (Tables S12–S13), and the revised Figure 1 without changing original estimates. These additions are not in tag `v1.0.0`; cite the full commit SHA containing them when using the revised analysis. No new release tag is created by this update. `CITATION.cff` supplies authorship metadata. This repository uses GitHub releases without Zenodo or a DOI. GitHub hosting and a release tag are not a guarantee of permanent archival preservation.
+
+## Revision analyses and manuscript boundary
+
+See `06_validation/REVISION_REVIEW_2026-10-12.md` for the exact evidence, tolerances and remaining limits, and `05_manuscript/REVISION_MAP.md` for manuscript-to-code mapping. Stages 11–12 run automatically at the end of the reproduction pipeline. The two new aggregate CSVs are checked by the same numerical comparator as the original results. Detailed cross-classification and the fitted RDS object are generated only in ignored local data/model directories. The original manuscript source and document builders are historical analysis-report scaffolds; they do not regenerate the current editorial Word revisions or Tables S12–S13 inside DOCX. The new numerical results are provided as CSVs.
 
 ## Rights and limitations
 

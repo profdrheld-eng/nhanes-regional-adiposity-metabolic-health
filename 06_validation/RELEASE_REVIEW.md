@@ -69,3 +69,7 @@ Remaining technical boundary: a complete R dependency restore into a fresh empty
 ## Targeted manuscript reporting update, 5 October 2026
 
 Converted manuscript references to numeric first-citation order; added development/test counts and AI assistance disclosure. Supplement source includes the same disclosure, 52 TRIPOD+AI entries (including 3c and 8c), and a transparent abstract assessment. Analysis code, aggregate results and environment specifications are unchanged. The tracked Word deliverables remain local. Correspondence metadata and final journal layout remain pending; this update does not certify submission readiness. Existing v1.0.0 tag remains unchanged.
+
+## Revision analyses, 12 October 2026
+
+The later revision commit adds Tables S12–S13 analyses and the revised supported-range Figure 1. See `REVISION_REVIEW_2026-10-12.md` and `revision-reproduction.json` for the bounded fresh-data reproduction and remaining limitations. Historical results above describe their original versions; they are not evidence of a new full-pipeline run. The v1.0.0 tag remains unchanged.

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "Fresh public-data construction and survey analysis, post hoc revision analysis; existing R library; no full ML or document pipeline rerun",
+  "public_inputs_verified": 69,
+  "rtol": 1e-09,
+  "atol": 1e-11,
+  "integer_counts_exact": true,
+  "compared_files": [
+    "absolute_standardized_contrasts.csv",
+    "adjusted_prediction_curve.csv",
+    "data_quality_checks.csv",
+    "exposure_support.csv",
+    "medication_audit.csv",
+    "nonlinear_interaction_test.csv",
+    "nonlinear_prediction_curve.csv",
+    "participant_flow.csv",
+    "primary_model_coefficients.csv",
+    "primary_sex_contrasts.csv",
+    "secondary_component_sex_contrasts.csv",
+    "sensitivity_model_coefficients.csv",
+    "sensitivity_sample_sizes.csv",
+    "sensitivity_sex_contrasts.csv",
+    "survey_diagnostics.csv",
+    "table1_publication.csv",
+    "table1_weighted_summary.csv"
+  ],
+  "figure_support": "Recomputed from fresh derived data using the weighted-quantile algorithm of stage 08; compared against reference",
+  "primary_n": 3971,
+  "primary_cases": 1643,
+  "jackknife_replicates": 121
+}

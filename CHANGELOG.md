@@ -1,3 +1,7 @@
+# 2026-10-12 revision update (commit-versioned, no new tag)
+
+Add post hoc medication audit, cubic-logistic standardized absolute contrasts with 121 JKn replicates, and supported-range Figure 1. Integrate two aggregate CSVs into reproduction comparison. Preserve original estimates and v1.0.0. Document current manuscript mapping and historical document-builder boundary.
+
 # Changelog
 
 ## v1.0.0

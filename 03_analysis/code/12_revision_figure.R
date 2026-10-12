@@ -1,0 +1,11 @@
+a <- commandArgs(FALSE)
+script <- sub('^--file=', '', a[grepl('^--file=', a)])
+P <- normalizePath(file.path(dirname(script), '../..'), mustWork=TRUE)
+D <- file.path(P, '04_outputs/figures')
+dir.create(D, recursive=TRUE, showWarnings=FALSE)
+x<-read.csv(file.path(P,'04_outputs/results/adjusted_prediction_curve.csv'));sp<-read.csv(file.path(P,'04_outputs/results/exposure_support.csv'))
+png(file.path(D,'figure1_revision_supported_range.png'),width=2304,height=1664,res=320);par(mar=c(4.7,4.7,1,1),las=1,cex=.95)
+plot(NA,xlim=c(-2,2),ylim=c(.08,.88),xlab='Log leg-to-trunk fat-mass ratio, pooled SD units',ylab='Fitted prevalence, log-linear model',bty='l')
+cols<-c(Men='#5BB6C4',Women='#D98F8A')
+for(g in c('Men','Women')){d<-x[x$sex==g,];r<-sp[sp$sex==g,];k<-d$log_ltr_z>=r$p05&d$log_ltr_z<=r$p95;polygon(c(d$log_ltr_z[k],rev(d$log_ltr_z[k])),c(d$ci_low[k],rev(d$ci_high[k])),col=adjustcolor(cols[g],alpha.f=.2),border=NA);lines(d$log_ltr_z,d$predicted_prevalence,col=cols[g],lty=2,lwd=1.4);lines(d$log_ltr_z[k],d$predicted_prevalence[k],col=cols[g],lwd=2.5)}
+legend('topright',c('Male','Female'),col=cols,lwd=2.5,bty='n');dev.off()

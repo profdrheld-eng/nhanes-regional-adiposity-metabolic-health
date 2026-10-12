@@ -18,3 +18,7 @@ export MPLCONFIGDIR="${MPLCONFIGDIR:-$analysis_dir/environment/matplotlib-cache}
 "$docx_python" "$analysis_dir/code/06_build_manuscript_docx.py"
 "$docx_python" "$analysis_dir/code/09_build_supplement_docx.py"
 "$python_bin" "$analysis_dir/code/05_validate_package.py"
+
+# Post hoc revision outputs; preserve the original estimates and document builds.
+"$r_bin" --vanilla "$analysis_dir/code/11_revision_sensitivity.R"
+"$r_bin" --vanilla "$analysis_dir/code/12_revision_figure.R"
